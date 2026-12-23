@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Struk Generator - NUANSA PROJECT</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --success: #22c55e;
+      --success-dark: #16a34a;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* Header */
+    .app-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .app-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .app-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Card Container */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-button {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-button.active {
+      background: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Form Controls */
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-chip {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-chip:hover {
+      background: var(--surface-hover);
+    }
+    .btn-chip.danger {
+      color: #fca5a5;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Fira Mono', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 130px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Price Selector */
+    .price-selector-container {
+      margin-bottom: 16px;
+    }
+    .price-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .price-btn {
+      padding: 8px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s;
+    }
+    .price-btn.active {
+      background: var(--primary-dark);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .custom-price {
+      padding-right: 26px;
+    }
+    .custom-price .delete-price {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .custom-price .delete-price:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+    #addPriceBtn {
+      padding: 8px 14px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px dashed var(--success);
+      color: #86efac;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #customPriceContainer {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    #customPriceInput {
+      width: 110px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Main Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .status-banner.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    /* Output Section */
+    #outputSection {
+      display: none;
+    }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .output-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .output-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn-action {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.2s;
+    }
+    .btn-copy {
+      background: var(--success-dark);
+    }
+    .btn-download {
+      background: #475569;
+    }
+
+    .image-preview-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #0b1120;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .strukImage {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    /* =========================================
+       TEMPLATE STRUK (Untuk dirender html2canvas)
+       Jangan diubah ukurannya agar tetap tajam
+       ========================================= */
+    .struk-render-holder {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      z-index: -1;
+    }
+
+    .struk {
+      background-color: #fff;
+      color: #000;
+      text-align: left;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    #strukListrik {
+      width: 820px;
+      padding: 28px 42px;
+      background: #fff;
+      color: #000;
+    }
+    #strukListrik h1 {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin: 0 0 18px 0;
+      letter-spacing: 0.5px;
+    }
+    #strukListrik table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    #strukListrik td {
+      padding: 4px 8px;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    #strukListrik .label {
+      font-weight: bold;
+      width: 22%;
+    }
+    #strukListrik .value {
+      width: 28%;
+    }
+    #strukListrik .pln-note {
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 14px 0;
+    }
+    #strukListrik .token-row {
+      margin: 14px 0;
+      padding: 10px 8px;
+      border-top: 2px dashed #000;
+      border-bottom: 2px dashed #000;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #strukListrik .token-value {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+    #strukListrik .pln-footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    #strukPulsa, #strukPulsa * {
+      font-family: 'Fira Mono', 'Courier New', Courier, monospace !important;
+    }
+    #strukPulsa {
+      width: 340px;
+      padding: 28px 24px;
+      background: #fff;
+      color: #000;
+      text-align: center;
+      font-size: 15px;
+    }
+    #strukPulsa .store-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    #strukPulsa .pulsa-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+    #strukPulsa .pulsa-divider {
+      border-top: 1px dashed #000;
+      margin: 14px 0;
+    }
+    #strukPulsa table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+    #strukPulsa td {
+      padding: 4px 0;
+      vertical-align: top;
+      word-break: break-all;
+    }
+    #strukPulsa .label {
+      width: 42%;
+      color: #333;
+    }
+    #strukPulsa .value {
+      width: 58%;
+      font-weight: bold;
+      text-align: right;
+    }
+    #strukPulsa .pulsa-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 520px) {
+      body { padding: 28px 20px; }
+      .card { padding: 22px; }
+      .output-actions { width: auto; }
+      .btn-action { flex: none; padding: 9px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <h1>⚡ Struk Generator</h1>
+      <p>NUANSA PROJECT — Cetak Struk Listrik & Pulsa</p>
+    </header>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-button active" onclick="openTab(event, 'listrikTab')">⚡ Struk Listrik</button>
+        <button class="tab-button" onclick="openTab(event, 'pulsaTab')">📱 Struk Pulsa</button>
+      </div>
+
+      <!-- TAB LISTRIK -->
+      <div id="listrikTab" class="tab-content active">
+        <form id="listrikForm">
+          <div class="field-label">
+            <span>Log Transaksi PLN</span>
+            <div class="quick-actions">
+              <button type="button" class="btn-chip" onclick="pasteFromClipboard('listrikInput')">Paste</button>
+              <button type="button" class="btn-chip danger" onclick="clearField('listrikInput')">Hapus</button>
+            </div>
+          </div>
+          <textarea id="listrikInput" placeholder="Paste log BILL|ELECTRICITY, Berhasil..., atau GOBILLS di sini..."></textarea>
+
+          <div class="price-selector-container">
+            <div class="field-label">
+              <span>Nominal Harga</span>
+            </div>
+            <select id="priceSelector" style="display: none;">
+              <option value="auto">Auto</option>
+              <option value="20000">20k</option>
+              <option value="50000">50k</option>
+              <option value="100000">100k</option>
+            </select>
+
+            <div class="price-btn-group" id="priceBtnGroup">
+              <button type="button" class="price-btn active" data-value="auto">Auto</button>
+              <button type="button" class="price-btn" data-value="20000">20k</button>
+              <button type="button" class="price-btn" data-value="50000">50k</button>
+              <button type="button" class="price-btn" data-value="100000">100k</button>
+              <button type="button" id="addPriceBtn">+ Tambah</button>
+            </div>
+
+            <div id="customPriceContainer">
+              <input type="number" id="customPriceInput" placeholder="Contoh: 200" min="1">
+              <button type="button" class="btn-chip" style="background:#0284c7;border:none;color:#fff;padding:8px 12px;" id="savePriceBtn">Simpan</button>
+              <button type="button" class="btn-chip danger" style="padding:8px 12px;" id="cancelPriceBtn">Batal</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Generate Struk Listrik</button>
+        </form>
+      </div>
+
+      <!-- TAB PULSA -->
+      <div id="pulsaTab" class="tab-content">
+        <form id="pulsaForm">
+          <div class="field-label">
+            <span>Log Transaksi Pulsa</span>
+            <div class="quick-actions">
+              <button type="button" class="btn-chip" onclick="pasteFromClipboard('pulsaInput')">Paste</button>
+              <button type="button" class="btn-chip danger" onclick="clearField('pulsaInput')">Hapus</button>
+            </div>
+          </div>
+          <textarea id="pulsaInput" placeholder="Paste log Tokped atau format Berhasil di sini..."></textarea>
+
+          <button type="submit" class="btn-primary">Generate Struk Pulsa</button>
+        </form>
+      </div>
+
+      <div id="statusBanner" class="status-banner"></div>
+    </div>
+
+    <!-- OUTPUT PREVIEW -->
+    <div id="outputSection" class="card">
+      <div class="output-header">
+        <h2 id="outputTitle">Hasil Struk</h2>
+        <div class="output-actions">
+          <button type="button" id="copyImageBtn" class="btn-action btn-copy">📋 Copy Gambar</button>
+          <button type="button" id="downloadImageBtn" class="btn-action btn-download">⬇️ Download PNG</button>
+        </div>
+      </div>
+      <div class="image-preview-wrap">
+        <img id="strukImage" class="strukImage" src="" alt="Preview Struk">
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN RENDER AREA -->
+  <div class="struk-render-holder">
+    <div id="strukListrik" class="struk">
+      <h1>STRUK PEMBELIAN LISTRIK PRABAYAR</h1>
+      <table>
+        <tr>
+          <td class="label">NOMOR METER</td>
+          <td class="value" id="nomorMeter"></td>
+          <td class="label">MATERAI</td>
+          <td class="value">: Rp. 0,00</td>
+        </tr>
+        <tr>
+          <td class="label">ID PELANGGAN</td>
+          <td class="value" id="idPelanggan"></td>
+          <td class="label">PPN</td>
+          <td class="value" id="ppn"></td>
+        </tr>
+        <tr>
+          <td class="label">NAMA</td>
+          <td class="value" id="nama"></td>
+          <td class="label">PPJ</td>
+          <td class="value" id="ppj"></td>
+        </tr>
+        <tr>
+          <td class="label">TARIF/DAYA</td>
+          <td class="value" id="tarifDaya"></td>
+          <td class="label">ANGSURAN</td>
+          <td class="value">: Rp. 0,00</td>
+        </tr>
+        <tr>
+          <td class="label">SW REFF</td>
+          <td class="value" id="swReff"></td>
+          <td class="label">RP STROOM/TOKEN</td>
+          <td class="value" id="rpStroomToken"></td>
+        </tr>
+        <tr>
+          <td class="label">RP NOMINAL</td>
+          <td class="value" id="rpNominal"></td>
+          <td class="label">JUMLAH KWH</td>
+          <td class="value" id="jumlahKwh"></td>
+        </tr>
+      </table>
+
+      <div class="pln-note">PLN menyatakan struk ini sebagai bukti pembayaran yang sah</div>
+
+      <table style="width: 50%;">
+        <tr>
+          <td class="label" style="width: 44%;">ADMIN BANK</td>
+          <td class="value">: Rp. 2.000,00</td>
+        </tr>
+        <tr>
+          <td class="label">TOTAL BAYAR</td>
+          <td class="value" id="totalBayar"></td>
+        </tr>
+      </table>
+
+      <div class="token-row">
+        <span>STROOM/TOKEN</span>
+        <span class="token-value" id="token"></span>
+      </div>
+
+      <div class="pln-footer">
+        CU: <span class="currentDate"></span> / Informasi Hubungi Call Center 123 atau PLN Terdekat
+      </div>
+    </div>
+
+    <div id="strukPulsa" class="struk">
+      <div class="store-name">NUANSA</div>
+      <div class="pulsa-title">BUKTI PEMBAYARAN PULSA</div>
+      <div style="font-size:13px;" id="receiptId"></div>
+      <div style="font-size:13px;" id="receiptDate"></div>
+      <div class="pulsa-divider"></div>
+      <table>
+        <tr>
+          <td class="label">Jenis Layanan</td>
+          <td class="value" id="jenisLayanan"></td>
+        </tr>
+        <tr>
+          <td class="label">Nomor</td>
+          <td class="value" id="nomorHP"></td>
+        </tr>
+        <tr>
+          <td class="label">Serial Number</td>
+          <td class="value" id="serialNumber"></td>
+        </tr>
+      </table>
+      <div class="pulsa-divider"></div>
+      <div class="pulsa-total">
+        <span>Total Bayar</span>
+        <span id="totalBayarPulsa"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showStatus(message, type = 'success') {
+      const banner = document.getElementById('statusBanner');
+      banner.textContent = message;
+      banner.className = `status-banner ${type}`;
+      if (type === 'success') {
+        setTimeout(() => {
+          banner.className = 'status-banner';
+        }, 3000);
+      }
+    }
+
+    async function pasteFromClipboard(id) {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById(id).value = text;
+          showStatus('Teks berhasil ditempel dari clipboard.', 'success');
+        }
+      } catch (err) {
+        showStatus('Izin clipboard ditolak browser. Tempel manual (tekan & tahan > Tempel).', 'error');
+      }
+    }
+
+    function clearField(id) {
+      document.getElementById(id).value = '';
+      document.getElementById('statusBanner').className = 'status-banner';
+    }
+
+    function openTab(evt, tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      evt.currentTarget.classList.add('active');
+      localStorage.setItem('activeTab', tabName);
+      document.getElementById('statusBanner').className = 'status-banner';
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' })
+        .format(value)
+        .replace('IDR', 'Rp')
+        .trim();
+    }
+
+    function formatToken(token) {
+      const digits = token.replace(/\D/g, '');
+      return digits.match(/.{1,4}/g)?.join(' ') || token;
+    }
+
+    function updateDates() {
+      const now = new Date();
+      const jakartaTime = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+      const formattedDate = jakartaTime.toISOString().replace(/T/, ' ').replace(/\..+/, '');
+      document.querySelectorAll('.currentDate').forEach(el => {
+        el.innerText = formattedDate;
+      });
+    }
+
+    function generateReceiptImage(strukId, titleText) {
+      const struk = document.getElementById(strukId);
+      document.getElementById('outputTitle').innerText = titleText;
+
+      document.fonts.ready.then(() => {
+        html2canvas(struk, {
+          backgroundColor: '#ffffff',
+          scale: 2
+        }).then(canvas => {
+          const img = document.getElementById('strukImage');
+          img.src = canvas.toDataURL('image/png');
+          document.getElementById('outputSection').style.display = 'block';
+          document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showStatus('Struk berhasil dibuat!', 'success');
+        }).catch(() => {
+          showStatus('Gagal merender gambar struk.', 'error');
+        });
+      });
+    }
+
+    document.getElementById('copyImageBtn').addEventListener('click', async function() {
+      const img = document.getElementById('strukImage');
+      if (!img.src) return;
+      try {
+        const res = await fetch(img.src);
+        const blob = await res.blob();
+        await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
+        const orig = this.innerText;
+        this.innerText = '✅ Tersalin!';
+        setTimeout(() => { this.innerText = orig; }, 1500);
+      } catch (e) {
+        showStatus('Browser HP tidak mendukung Copy Gambar langsung. Gunakan tombol Download PNG.', 'error');
+      }
+    });
+
+    document.getElementById('downloadImageBtn').addEventListener('click', function() {
+      const img = document.getElementById('strukImage');
+      if (!img.src) return;
+      const a = document.createElement('a');
+      a.href = img.src;
+      const title = document.getElementById('outputTitle').innerText.toLowerCase().replace(/\s+/g, '-');
+      a.download = `${title}-${Date.now()}.png`;
+      a.click();
+    });
+
+    // Price Buttons
+    function setActivePriceButton(value) {
+      document.querySelectorAll('.price-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-value') === String(value));
+      });
+      document.getElementById('priceSelector').value = value;
+    }
+
+    document.querySelectorAll('.price-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        setActivePriceButton(this.getAttribute('data-value'));
+      });
+    });
+
+    function createCustomPriceButton(value, label) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'price-btn custom-price';
+      button.setAttribute('data-value', value);
+      button.setAttribute('data-label', label);
+      button.appendChild(document.createTextNode(label));
+
+      const deleteBtn = document.createElement('span');
+      deleteBtn.className = 'delete-price';
+      deleteBtn.innerHTML = '×';
+      deleteBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (confirm(`Hapus harga ${label}?`)) {
+          button.remove();
+          const opt = document.querySelector(`#priceSelector option[value="${value}"]`);
+          if (opt) opt.remove();
+          if (document.getElementById('priceSelector').value === String(value)) {
+            setActivePriceButton('auto');
+          }
+          saveCustomPrices();
+        }
+      });
+      button.appendChild(deleteBtn);
+
+      button.addEventListener('click', function() {
+        setActivePriceButton(value);
+      });
+
+      const group = document.getElementById('priceBtnGroup');
+      group.insertBefore(button, document.getElementById('addPriceBtn'));
+
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = label;
+      opt.className = 'custom-price';
+      document.getElementById('priceSelector').appendChild(opt);
+    }
+
+    function saveCustomPrices() {
+      const options = Array.from(document.querySelectorAll('.price-btn.custom-price')).map(btn => ({
+        value: btn.getAttribute('data-value'),
+        label: btn.getAttribute('data-label')
+      }));
+      localStorage.setItem('customPrices', JSON.stringify(options));
+    }
+
+    function loadCustomPrices() {
+      const saved = localStorage.getItem('customPrices');
+      if (!saved) return;
+      try {
+        JSON.parse(saved).forEach(p => createCustomPriceButton(p.value, p.label));
+      } catch {
+        localStorage.removeItem('customPrices');
+      }
+    }
+
+    document.getElementById('addPriceBtn').addEventListener('click', function() {
+      document.getElementById('customPriceContainer').style.display = 'flex';
+      this.style.display = 'none';
+      document.getElementById('customPriceInput').focus();
+    });
+
+    document.getElementById('cancelPriceBtn').addEventListener('click', function() {
+      document.getElementById('customPriceInput').value = '';
+      document.getElementById('customPriceContainer').style.display = 'none';
+      document.getElementById('addPriceBtn').style.display = 'inline-block';
+    });
+
+    document.getElementById('savePriceBtn').addEventListener('click', function() {
+      const val = parseInt(document.getElementById('customPriceInput').value, 10);
+      if (val && val >= 1) {
+        const value = val * 1000;
+        const label = `${val}k`;
+        createCustomPriceButton(value, label);
+        setActivePriceButton(value);
+        saveCustomPrices();
+      }
+      document.getElementById('customPriceInput').value = '';
+      document.getElementById('customPriceContainer').style.display = 'none';
+      document.getElementById('addPriceBtn').style.display = 'inline-block';
+    });
+
+    // Submit Listrik
+    document.getElementById('listrikForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const message = document.getElementById('listrikInput').value;
+      if (!message.trim()) return showStatus('Masukkan log transaksi PLN terlebih dahulu.', 'error');
+
+      const isGobillsFormat = message.includes('GOBILLS STROOM/TOKEN') || message.includes('Dibayar ke PLN Token');
+      const isBerhasilFormat = message.trim().startsWith('Berhasil');
+      const priceSelector = document.getElementById('priceSelector');
+
+      if (!isGobillsFormat && !isBerhasilFormat) {
+        const nominalMatch = message.match(/BILL\|ELECTRICITY~dana_pln_(\d+)k/i);
+        const nominalValue = priceSelector.value === 'auto'
+          ? (nominalMatch ? parseInt(nominalMatch[1], 10) : 0)
+          : parseInt(priceSelector.value, 10) / 1000;
+
+        const regex = /BILL\|ELECTRICITY~.*?(\d+)\sSukses,(?:\sPLN\sPrepaid\sRp\s\d+,000)?\s*Customer\s*:\s*(.*?)\s.*?Token\s*:\s*([0-9\s]+).*?Serial\s*Number\s*:\s*([0-9A-Z]+).*?Ppn\s*:\s*(\d+).*?Ppn\s*:\s*(\d+).*?Ppj\s*:\s*([\d.,]+).*?Stroom\s*:\s*([\d.,]+).*?Kwh\s*:\s*([\d.,]+).*?ID\s*(\d+)/s;
+        const match = message.match(regex);
+
+        if (match) {
+          const nomorMeter = match[1];
+          const customer = match[2];
+          const token = match[3].replace(/\s+/g, '');
+          const ppn1 = match[5];
+          const ppj = match[7];
+          const kwh = match[9];
+          const id = match[10];
+          const tarifDayaMatch = message.match(/Customer\s*:\s*.*?\s*([A-Z]\d*[A-Z]*\s*\/\s*\d+)/i);
+          const tarifDaya = tarifDayaMatch ? tarifDayaMatch[1] : 'N/A';
+
+          const priceAmount = nominalValue * 1000;
+          document.getElementById('nomorMeter').innerText = `: ${nomorMeter}`;
+          document.getElementById('idPelanggan').innerText = `: ${nomorMeter}`;
+          document.getElementById('nama').innerText = `: ${customer}`;
+          document.getElementById('ppj').innerText = `: Rp. ${ppj},00`;
+          document.getElementById('ppn').innerText = `: Rp. ${ppn1},00`;
+          document.getElementById('tarifDaya').innerText = `: ${tarifDaya}`;
+          document.getElementById('swReff').innerText = `: ${id}`;
+          document.getElementById('rpStroomToken').innerText = `: ${formatCurrency(priceAmount)}`;
+          document.getElementById('rpNominal').innerText = `: ${formatCurrency(priceAmount)}`;
+          document.getElementById('jumlahKwh').innerText = `: ${kwh}`;
+          document.getElementById('totalBayar').innerText = `: ${formatCurrency(priceAmount + 2000)}`;
+          document.getElementById('token').innerText = formatToken(token);
+          updateDates();
+          generateReceiptImage('strukListrik', 'Struk Listrik');
+        } else {
+          showStatus('Format pesan listrik tidak sesuai.', 'error');
+        }
+      } else if (isBerhasilFormat) {
+        let selectedPrice = priceSelector.value === 'auto' ? 20000 : parseInt(priceSelector.value, 10);
+        if (priceSelector.value === 'auto') setActivePriceButton('20000');
+
+        const berhasilMatch = message.match(/Berhasil\s+(\d+)\s+([\d-]+)\/(.+)\/([^\/]+)\/0*(\d+)VA\/([^k]+)kwh/i);
+        if (berhasilMatch) {
+          const idPelanggan = berhasilMatch[1];
+          const token = berhasilMatch[2].replace(/-/g, ' ');
+          const nama = berhasilMatch[3].trim();
+          const tarifCode = berhasilMatch[4].trim();
+          const daya = berhasilMatch[5];
+          const kwh = berhasilMatch[6].trim();
+
+          document.getElementById('nomorMeter').innerText = `: ${idPelanggan}`;
+          document.getElementById('idPelanggan').innerText = `: ${idPelanggan}`;
+          document.getElementById('nama').innerText = `: ${nama}`;
+          document.getElementById('ppj').innerText = `: Rp. 0,00`;
+          document.getElementById('ppn').innerText = `: Rp. 0,00`;
+          document.getElementById('tarifDaya').innerText = `: ${tarifCode}/${daya}`;
+          document.getElementById('swReff').innerText = `: ${token.replace(/\s+/g, '')}`;
+          document.getElementById('rpStroomToken').innerText = `: ${formatCurrency(selectedPrice)}`;
+          document.getElementById('rpNominal').innerText = `: ${formatCurrency(selectedPrice)}`;
+          document.getElementById('jumlahKwh').innerText = `: ${kwh}`;
+          document.getElementById('totalBayar').innerText = `: ${formatCurrency(selectedPrice + 2000)}`;
+          document.getElementById('token').innerText = token;
+          updateDates();
+          generateReceiptImage('strukListrik', 'Struk Listrik');
+        } else {
+          showStatus('Format pesan Berhasil tidak dapat diproses.', 'error');
+        }
+      } else {
+        let selectedPrice = priceSelector.value === 'auto' ? 20000 : parseInt(priceSelector.value, 10);
+        if (priceSelector.value === 'auto') setActivePriceButton('20000');
+
+        const token = (message.match(/STROOM\/TOKEN\s+([\d-\s]+)/)?.[1] || '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+        const idPelanggan = message.match(/ID PELANGGAN\/NO METER\s+(\d+)/)?.[1] || '';
+        const nama = message.match(/NAMA\s+(.*?)(?:\s+R[0-9]M\/|TARIF\/DAYA)/)?.[1] || '';
+        const dayaMatch = message.match(/R[0-9]M\/0*(\d+)VA/);
+        const tarifDaya = dayaMatch ? `R1M / ${parseInt(dayaMatch[1], 10)}` : '';
+        const ppj = (message.match(/PPJ\s+Rp([\d.,]+)/)?.[1] || '0').replace(/\./g, '').replace(/,00/g, '');
+        const kwh = message.match(/RPSTROOM\/TOKEN\s+([\d,.]+)/i)?.[1] || message.match(/JML\s+KWH\s+([\d,.]+)/i)?.[1] || '0';
+        const refNumber = token ? token.replace(/\s+/g, '') : (message.match(/NO\.\s*REF\s+([\d\s]+)/)?.[1]?.replace(/\s+/g, '') || Math.floor(Math.random() * 1e9));
+
+        document.getElementById('nomorMeter').innerText = `: ${idPelanggan}`;
+        document.getElementById('idPelanggan').innerText = `: ${idPelanggan}`;
+        document.getElementById('nama').innerText = `: ${nama}`;
+        document.getElementById('ppj').innerText = `: Rp. ${ppj},00`;
+        document.getElementById('ppn').innerText = `: Rp. 0,00`;
+        document.getElementById('tarifDaya').innerText = `: ${tarifDaya}`;
+        document.getElementById('swReff').innerText = `: ${refNumber}`;
+        document.getElementById('rpStroomToken').innerText = `: ${formatCurrency(selectedPrice)}`;
+        document.getElementById('rpNominal').innerText = `: ${formatCurrency(selectedPrice)}`;
+        document.getElementById('jumlahKwh').innerText = `: ${kwh}`;
+        document.getElementById('totalBayar').innerText = `: ${formatCurrency(selectedPrice + 2000)}`;
+        document.getElementById('token').innerText = token;
+        updateDates();
+        generateReceiptImage('strukListrik', 'Struk Listrik');
+      }
+    });
+
+    // Submit Pulsa
+    document.getElementById('pulsaForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const message = document.getElementById('pulsaInput').value;
+      if (!message.trim()) return showStatus('Masukkan log transaksi pulsa terlebih dahulu.', 'error');
+
+      const months = { Jan:'01', Feb:'02', Mar:'03', Apr:'04', May:'05', Jun:'06', Jul:'07', Aug:'08', Sep:'09', Oct:'10', Nov:'11', Dec:'12' };
+
+      if (message.trim().startsWith('Berhasil')) {
+        const match = message.match(/^Berhasil\s+(\d+)[\/ ]([^\/ ]+)[\/ ](\d+[.,]?\d*)[\/ ]([0-9]+)[\/ ](\d{2} \w{3} \d{4} \d{2}:\d{2})/);
+        if (match) {
+          const [, nomor, operator, nominal, serial, rawDate] = match;
+          const date = rawDate.endsWith('WIB') ? rawDate : `${rawDate} WIB`;
+          const [day, monthStr, year] = rawDate.split(/\s|:/);
+          const formattedPrice = nominal.includes('.') ? nominal : Number(nominal).toLocaleString('id-ID');
+          const randomNum = Math.floor(1e9 + Math.random() * 9e9);
+
+          document.getElementById('receiptId').innerText = `IVR/${year}${months[monthStr] || monthStr}${day}/XXV/IV/${randomNum}`;
+          document.getElementById('receiptDate').innerText = date;
+          document.getElementById('jenisLayanan').innerText = `${operator} ${nominal}`;
+          document.getElementById('nomorHP').innerText = nomor;
+          document.getElementById('serialNumber').innerText = serial;
+          document.getElementById('totalBayarPulsa').innerText = `Rp${formattedPrice}`;
+          generateReceiptImage('strukPulsa', 'Struk Pulsa');
+        } else {
+          showStatus('Format pesan pulsa (Berhasil) tidak sesuai.', 'error');
+        }
+        return;
+      }
+
+      const dateMatch = message.match(/(\d{1,2} \w{3} \d{4} \d{1,2}:\d{2} WIB)/);
+      const pulsaTypeMatch = message.match(/Pulsa - ([\w]+) (\d+\.\d+)/);
+      const phoneMatch = message.match(/Nomor (\d+)/);
+      const serialMatch = message.match(/Serial Number (\d+)/);
+      const priceMatch = message.match(/Harga Rp([\d,.]+)/);
+
+      if (dateMatch && pulsaTypeMatch && phoneMatch && serialMatch && priceMatch) {
+        const date = dateMatch[1];
+        const parts = date.split(' ');
+        const day = parts[0].padStart(2, '0');
+        const month = months[parts[1]] || parts[1];
+        const year = parts[2];
+        const price = priceMatch[1].replace(/\./g, '').replace(',', '.');
+        const formattedPrice = Number(price).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 }).replace(/,/g, '.');
+        const randomNum = Math.floor(1e9 + Math.random() * 9e9);
+
+        document.getElementById('receiptId').innerText = `IVR/${year}${month}${day}/XXV/IV/${randomNum}`;
+        document.getElementById('receiptDate').innerText = date;
+        document.getElementById('jenisLayanan').innerText = `${pulsaTypeMatch[1]} ${pulsaTypeMatch[2]}`;
+        document.getElementById('nomorHP').innerText = phoneMatch[1];
+        document.getElementById('serialNumber').innerText = serialMatch[1];
+        document.getElementById('totalBayarPulsa').innerText = `Rp${formattedPrice}`;
+        generateReceiptImage('strukPulsa', 'Struk Pulsa');
+      } else {
+        showStatus('Format pesan pulsa tidak sesuai.', 'error');
+      }
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', function() {
+      loadCustomPrices();
+      const lastTab = localStorage.getItem('activeTab');
+      if (lastTab && document.getElementById(lastTab)) {
+        const tabBtn = document.querySelector(`.tab-button[onclick*="${lastTab}"]`);
+        if (tabBtn) tabBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
